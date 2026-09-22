@@ -1,0 +1,45 @@
+enum SellerStatus {
+  applied
+  approved
+  suspended
+
+  @@map("seller_status")
+}
+
+enum SellerRole {
+  owner
+  manager
+  fulfilment
+
+  @@map("seller_role")
+}
+
+model Seller {
+  id            String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  slug          String       @unique
+  displayName   String       @map("display_name")
+  description   String       @default("")
+  status        SellerStatus @default(applied)
+  commissionBps Int          @default(1000) @map("commission_bps")
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  approvedAt    DateTime?    @map("approved_at") @db.Timestamptz(3)
+
+  members  SellerMember[]
+  products Product[]
+
+  @@map("sellers")
+}
+
+model SellerMember {
+  sellerId  String     @map("seller_id") @db.Uuid
+  userId    String     @map("user_id") @db.Uuid
+  role      SellerRole
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  seller Seller @relation(fields: [sellerId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@id([sellerId, userId])
+  @@index([userId])
+  @@map("seller_members")
+}
