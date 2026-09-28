@@ -7,11 +7,6 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skip = new Set(['node_modules', '.git', 'dist', 'build', 'coverage']);
 
-// README.md links to this file before the plan is merged.
-const allowedMissing = new Set(
-  existsSync(join(root, 'docs')) ? [] : ['docs/architecture.md'],
-);
-
 function markdownFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     if (skip.has(entry.name)) return [];
@@ -21,8 +16,7 @@ function markdownFiles(dir) {
   });
 }
 
-const withoutCode = (text) =>
-  text.replace(/^(```|~~~)[\s\S]*?^\1/gm, '').replace(/`[^`\n]*`/g, '');
+const withoutCode = (text) => text.replace(/^(```|~~~)[\s\S]*?^\1/gm, '').replace(/`[^`\n]*`/g, '');
 
 // Same rules GitHub uses for heading anchors, for the headings we write.
 const slug = (heading) =>
@@ -49,9 +43,8 @@ for (const file of markdownFiles(root)) {
     const [path, anchor] = target.split('#');
     const resolved = path ? resolve(dirname(file), path) : file;
     const from = relative(root, file).replaceAll('\\', '/');
-    const to = relative(root, resolved).replaceAll('\\', '/');
     if (!existsSync(resolved)) {
-      if (!allowedMissing.has(to)) problems.push(`${from}: missing file ${target}`);
+      problems.push(`${from}: missing file ${target}`);
       continue;
     }
     if (anchor && statSync(resolved).isFile() && !anchors(resolved).has(anchor)) {
