@@ -1,6 +1,6 @@
 # Data model
 
-Status: proposed. Once Phase 1 is merged, `packages/db/prisma/schema.prisma` is the
+Status: accepted. Once Phase 1 is merged, `packages/db/prisma/schema.prisma` is the
 source of truth and this page explains the reasoning.
 
 ## Conventions

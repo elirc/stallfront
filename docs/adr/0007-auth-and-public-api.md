@@ -1,6 +1,6 @@
 # ADR 7: Sessions, API keys and the public API
 
-Status: proposed
+Status: accepted
 
 ## Context
 

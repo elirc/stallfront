@@ -1,6 +1,6 @@
 # Delivery plan
 
-Status: proposed. PR counts are estimates.
+Status: accepted. PR counts are estimates.
 
 A foundation comes first, followed by six two-week sprints. The sprint dates are
 simulated, and PR and review timestamps on GitHub are real.

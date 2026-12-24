@@ -1,6 +1,6 @@
 # ADR 3: Split orders, with status on the seller order
 
-Status: proposed
+Status: accepted
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR 1: Modular monolith with two processes
 
-Status: proposed
+Status: accepted
 
 ## Context
 
