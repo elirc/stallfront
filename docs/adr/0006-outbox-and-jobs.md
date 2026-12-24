@@ -1,6 +1,6 @@
 # ADR 6: Transactional outbox and background jobs
 
-Status: proposed
+Status: accepted
 
 ## Context
 

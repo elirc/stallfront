@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed. This describes the system we intend to build. When the code and
+Status: accepted. This describes the system we intend to build. When the code and
 this document disagree, one of them is wrong, so raise it.
 
 Related: [domain map](domain-map.md), [data model](data-model.md),

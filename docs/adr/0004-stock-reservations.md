@@ -1,6 +1,6 @@
 # ADR 4: Timed stock reservations
 
-Status: proposed
+Status: accepted
 
 ## Context
 

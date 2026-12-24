@@ -1,6 +1,6 @@
 # ADR 8: Migrations without downtime
 
-Status: proposed
+Status: accepted
 
 ## Context
 

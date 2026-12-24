@@ -1,6 +1,6 @@
 # ADR 5: Payments, idempotency and webhooks
 
-Status: proposed
+Status: accepted
 
 ## Context
 

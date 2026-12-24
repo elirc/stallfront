@@ -1,6 +1,6 @@
 # ADR 2: Money as integer minor units
 
-Status: proposed
+Status: accepted
 
 ## Context
 
